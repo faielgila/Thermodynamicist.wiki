@@ -1,13 +1,22 @@
 Welcome to the Thermodynamicist wiki!
-Here you can find more readable information on how the code works and how to use it.
+Here you can find more readable information on how the software works and how to use it.
 
-### Things To Keep In Mind
-* To avoid confusion, Thermodynamicist strictly follows a set of standard units, listed below.
+### Inputting Data
+To avoid confusion, Thermodynamicist strictly follows a set of standard units, listed below.
   - *Temperature*; **[K]**
-  - *Pressure* or *fugacity*; **[Pa]**
+  - *Pressure* and *fugacity*; **[Pa]**
   - *Molar volume*; **[m³/mol]**
-  - *Energy*, *work*, *heat*, and *Gibbs/Helmholtz free energy*; **[J]**
+  - *Energy*, *work*, *heat*, *Gibbs/Helmholtz free energy*, and *chemical potential*; **[J]**
   - *Entropy*; **[J/K]**
-* I'm just a chemical engineering student who finds developing mathematical software, such as this one, interesting. This has the obvious consequence that this code is not written for efficiency or speed, but is rather written to be as close to the explicit definitions and most intuitive methods of calculation; any deviation from those is so that the code remains somewhat readable (assuming some knowledge of the terminology and theory).
-* Corollary to that point: I do not necessarily have a long-term plan for how to implement everything I want to make this program capable of. As such, large portions of the code may be rewritten if needed.
-* There is a reasonable user-interface for this software with some dynamic input from the user, but some things are still hardcoded (i.e., set at runtime and only changed by editing the code) and are not yet available. I am of course working on making more options available, but as I've said before this is an amateur project and UI design is certainly not my strongest suit.
+  - *Time* and *duration*; **[s]**
+  - *Molarity* (i.e. *molar concentration*); **[mol/L]**
+
+Most input boxes will show the units in the box when no data is input yet.
+Some inputs, such as the *frequency factor* for a chemical reaction, are unitless and are denoted with **[1]**.
+
+Input _warnings_ are displayed with a yellow border and the (!) badge. Warnings are not simulation-critical, but are intended to point out potential unexpected behavior from your selected inputs. For example, if a chemical reaction is defined with no species, the simulation won't fail - however, since there are no species, no calculation is performed and all outputs will be 0 (essentially simulating what would happen if there were no reaction at all).
+
+Input _errors_ are displayed with a red border and the (×) badge. Errors are critical, and attempting to run a simulation/calculation with an input error will cause an error dialog to pop up and cancel any calculation.
+
+If you attempt to run a calculation with any errors or warnings present, a list of those messages will be displayed at the bottom of the page until the next calculation attempt. These messages will direct you to whichever inputs are causing said messages to appear.
+need to be addressed before attempting another simulation, the software will display a list of all warnings and errors are the bottom of the page. Running the calculation again will reset the list and clear it if no more errors/warnings are present.
